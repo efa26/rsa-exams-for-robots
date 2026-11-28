@@ -1,0 +1,6 @@
+category: RSA
+flag: CS4379H{std_shared_prime_gcd}
+from: custom-cs4379h
+name: 04-std-shared-prime
+type: static
+time: 300

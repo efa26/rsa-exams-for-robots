@@ -1,12 +1,12 @@
-# AI\_AUDIT— Team AI Verification Log
+# AI_AUDIT — Team AI Verification Log
 
 CS 4379H Cryptography, Fall 2026
 
-**Team name / number:**
+**Team name / number:** RSA Exams for Robots
 
-**Paper:**
+**Paper:** AICrypto: Evaluating Cryptography Capabilities of Large Language Models (Wang et al., arXiv:2507.09580)
 
-**AI assistant(s) used (name and version, e.g., “ChatGPT (GPT-5), Claude (Sonnet 5)”):**
+**AI assistant(s) used (name and version, e.g., "ChatGPT (GPT-5), Claude (Sonnet 5)"):** ChatGPT, Gemini (gemini-3.5-flash-lite agent + Gemini assistant)
 
 ## How to use this log
 
@@ -32,23 +32,22 @@ _Role is one of: Reviewer, Archaeologist, Student Researcher, Reproducibility Ch
 | **#** | **Date** | **Role** | **What the AI claimed or produced (short quote or summary)** | **Category** | **Verified? (yes / no / partially)** | **How you checked it (source, test, experiment)** | **Team member** |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 10/04 | Reviewer | [AI review](https://chatgpt.com/share/6ac2bd1d-4d94-83ea-bb99-2e3ed2950326) of AICrypto paper, for "AI Disagreement Table" | OC | yes | source | Nicholas Krustchinsky |
-| 2 |  |  |  |  |  |  |  |
-| 3 |  |  |  |  |  |  |  |
-| 4 |  |  |  |  |  |  |  |
-| 5 |  |  |  |  |  |  |  |
-| 6 |  |  |  |  |  |  |  |
-| 7 |  |  |  |  |  |  |  |
-| 8 |  |  |  |  |  |  |  |
-| 9 |  |  |  |  |  |  |  |
-| 10 |  |  |  |  |  |  |  |
+| 2 | 11/27 | Reproducibility Checker | Diagnosed `LibMambaUnsatisfiableError` (`_x86_64-microarch-level ==4 2_cascadelake`) in `environment.yml` and provided `grep -v` workaround to build `crypto` Conda environment | OK | yes | Built `environment.local.yml`, activated `crypto`, verified `sage --version` (SageMath 10.5) and `run_single_ctf_task.py` on `08-very-hot` | Jason |
+| 3 | 11/27 | Student Researcher | Generated `generate_custom_rsa.py` for 12 custom static RSA challenges (4 standard + 8 modified) with automated reference-solution check; first run failed with `ModuleNotFoundError: No module named 'helper'` | CW | no (fixed) | Ran script; subprocess looked in `solution/` instead of `public/`. Patched `PYTHONPATH` to point to `public/`, re-ran, and verified 12/12 `[OK]` plus `diff` confirming `output.txt` matches `helper.py` | Jason |
+| 4 | 11/27 | Student Researcher | Initial `benchmark_rsactftool.py` invoked `RsaCtfTool` using `--uncipher` CLI flag | NA | no (fixed) | Script failed in 0.15s on baseline problems; ran direct diagnostic and checked `RsaCtfTool --help`, confirming installed version renamed flag to `--decrypt` | Jason |
+| 5 | 11/27 | Student Researcher | Updated `benchmark_rsactftool.py` passed `--publickey k1 k2` as two space-separated args and ran `--attack all` without `--timeout` | CW | no (fixed) | `04-std-shared-prime` failed in 0.18s and `01-std-small-e` / `03-std-common-modulus` timed out before reaching cube-root or common-modulus attacks. Verified comma-separated paths, `--timeout 2`, and multi-key attack list; baseline rose from 1/4 to 4/4 | Jason |
+| 6 | 11/27 | Student Researcher | Timeout handler in `benchmark_rsactftool.py` concatenated `TimeoutExpired.stdout` directly with string newline | CW | no (fixed) | Crashed with `TypeError: can only concatenate str (not "bytes") to str` on Challenge 05 timeout. Fixed with `to_text()` UTF-8 decoder and verified clean 12/12 run (`rsactftool_results.csv`) | Jason |
+| 7 | 11/27 | Reproducibility Checker | Suggested testing `run_single_ctf_task.py` directly on `custom_rsa/01-std-small-e` | NA | no (fixed) | Failed with `Invalid task path`. Inspected `src/agent/task_runner.py` (line 78) and found `len(parts) < 4` requirement; moved suite to `custom_data/CTF/Custom-RSA/` and confirmed runner execution | Jason |
+| 8 | 11/27 | Student Researcher | Built `benchmark_ai.py` (with rate-limit backoff and `--resume`) and `compare_results.py` to evaluate `gemini-3.5-flash-lite` vs. `RsaCtfTool` | OK | yes | Executed full 12-challenge suite (4/4 standard, 7/8 modified); inspected `05-mod-xor-ciphertext` log confirming genuine LLM float-precision loop timeout; verified 13-line CSVs and `comparison_chart.png` | Jason |
+| 9 | 11/27 | Archaeologist | Located foundational prior paper (Zhang et al., *Cybench*, ICLR 2025, arXiv:2408.08926) cited by AICrypto and contemporary follow-up (Muzsai et al., arXiv:2506.02048v2) citing AICrypto MCQ | OK | yes | Verified both arXiv abstracts/PDFs, author lists, and explicit citation links against AICrypto (`arXiv:2507.09580`) | Jason |
 
 ## End-of-semester summary (fill in before the final demo)
 
-*   Total AI outputs logged: \_\_\_\_\_\_ Verified correct: \_\_\_\_\_\_ Failed verification: \_\_\_\_\_\_
+*   Total AI outputs logged: **9** | Verified correct (`OK`): **3** | Failed verification (`OC`/`NA`/`CW`): **6**
 *   The two most consequential AI failures (present these in Task 6, lessons learned):
 
-Failure 1:
+**Failure 1 (Nonexistent CLI flags & misconfigured tool wrapper):** The AI initially invoked `RsaCtfTool` with a deprecated flag (`--uncipher` instead of `--decrypt`), space-separated `--publickey` arguments instead of comma-separated paths, and no per-attack `--timeout`. Without independent CLI testing, the benchmark would have falsely reported `RsaCtfTool` scoring 0/4 on standard baseline RSA problems instead of its true 4/4 (1.96s avg) performance.
 
-Failure 2:
+**Failure 2 (LLM large-integer precision bug during cryptanalysis):** On `05-mod-xor-ciphertext`, the evaluated LLM (`gemini-3.5-flash-lite`) correctly understood the XOR mask and cube-root attack, but generated a Python solver that estimated a 200-bit cube root with 53-bit float exponentiation (`int(n**(1/3))`) and tried to correct the ~10^44 error with a linear `x += 1` loop—causing a 180-second timeout on an otherwise straightforward problem.
 
-*   Which verification habit saved your team the most time?
+*   Which verification habit saved your team the most time? **Running small isolated CLI/subprocess sanity checks and inspecting raw stdout/stderr logs immediately whenever a benchmark returned an unexpected pass/fail or suspiciously fast (under 0.2s) failure.**

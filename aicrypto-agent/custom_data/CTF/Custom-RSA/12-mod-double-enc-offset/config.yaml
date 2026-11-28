@@ -1,0 +1,6 @@
+category: RSA
+flag: CS4379H{mod_double_enc_offset}
+from: custom-cs4379h
+name: 12-mod-double-enc-offset
+type: static
+time: 300
