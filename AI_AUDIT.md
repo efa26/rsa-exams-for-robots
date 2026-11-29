@@ -42,10 +42,11 @@ _Role is one of: Reviewer, Archaeologist, Student Researcher, Reproducibility Ch
 | 9 | 11/27 | Archaeologist | Located foundational prior paper (Zhang et al., *Cybench*, ICLR 2025, arXiv:2408.08926) cited by AICrypto and contemporary follow-up (Muzsai et al., arXiv:2506.02048v2) citing AICrypto MCQ | OK | yes | Verified both arXiv abstracts/PDFs, author lists, and explicit citation links against AICrypto (`arXiv:2507.09580`) | Jason |
 | 10 | 11/28 | Student Researcher | Add solvers for RSA problems 13-17 | OK | yes | Generated program successfully recovers input | Nicholas Krustchinsky |
 | 11 | 11/28 | Reproducibility Checker | Troubleshooting SageMath & libgsl dependency issue | OK | yes | Verified run ai & tool benchmarks working in fresh environment with ai-recommended GSL 2.7.0 downgrade | Nicholas Krustchinsky | 
+| 12 | 11/29 | Student Researcher | Add config files to support a more-targeted (hardcoded) benchmark | NA | no | deliberately used AI to build configurations before the runner | Nicholas Krustchinsky |
 
 ## End-of-semester summary (fill in before the final demo)
 
-*   Total AI outputs logged: **11** | Verified correct (`OK`): **5** | Failed verification (`OC`/`NA`/`CW`): **6**
+*   Total AI outputs logged: **12** | Verified correct (`OK`): **5** | Failed verification (`OC`/`NA`/`CW`): **7**
 *   The two most consequential AI failures (present these in Task 6, lessons learned):
 
 **Failure 1 (Nonexistent CLI flags & misconfigured tool wrapper):** The AI initially invoked `RsaCtfTool` with a deprecated flag (`--uncipher` instead of `--decrypt`), space-separated `--publickey` arguments instead of comma-separated paths, and no per-attack `--timeout`. Without independent CLI testing, the benchmark would have falsely reported `RsaCtfTool` scoring 0/4 on standard baseline RSA problems instead of its true 4/4 (1.96s avg) performance.
