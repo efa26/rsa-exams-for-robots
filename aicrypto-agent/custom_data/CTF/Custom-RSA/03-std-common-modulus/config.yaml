@@ -1,0 +1,6 @@
+category: RSA
+flag: CS4379H{std_common_modulus_euclid}
+from: custom-cs4379h
+name: 03-std-common-modulus
+type: static
+time: 300

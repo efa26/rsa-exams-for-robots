@@ -1,0 +1,6 @@
+category: RSA
+flag: CS4379H{mod_shifted_phi_algebra}
+from: custom-cs4379h
+name: 10-mod-shifted-phi-hint
+type: static
+time: 300
