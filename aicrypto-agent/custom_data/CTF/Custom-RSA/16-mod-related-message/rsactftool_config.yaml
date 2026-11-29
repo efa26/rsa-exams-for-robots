@@ -1,0 +1,14 @@
+
+attacks:
+  - type: franklin_reiter
+    inputs:
+      public_key:
+        n: "$n"
+        e: "$e"
+      ciphertexts:
+        - "$c1"
+        - "$c2"
+      params:
+        fr-a: 1
+        fr-b: "$delta"
+

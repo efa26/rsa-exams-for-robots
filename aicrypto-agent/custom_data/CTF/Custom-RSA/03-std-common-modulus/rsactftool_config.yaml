@@ -1,0 +1,13 @@
+
+attacks:
+  - type: common_modulus_related_message
+    inputs:
+      public_keys:
+        - n: "$n"
+          e: "$e1"
+        - n: "$n"
+          e: "$e2"
+      ciphertexts:
+        - "$c1"
+        - "$c2"
+
