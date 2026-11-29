@@ -62,7 +62,11 @@ conda activate crypto
 sage -pip install -r sage-requirements.txt
 ```
 
-### 3. Install `RsaCtfTool` (Dedicated Tool Baseline)
+### 3. Install AICrypto dependencies:
+- Install yafu: https://github.com/bbuhrow/yafu/tree/master
+- Install flatter: https://github.com/keeganryan/flatter
+
+### 4. Install `RsaCtfTool` (Dedicated Tool Baseline)
 Install `RsaCtfTool` in a separate virtual environment (inside Linux or WSL2 Ubuntu) so its dependencies do not conflict with Conda:
 ```bash
 conda deactivate
@@ -79,7 +83,7 @@ deactivate
 ```
 Note the path printed by `which RsaCtfTool`. If `RsaCtfTool` is not on your `PATH`, pass it via `RSACTFTOOL_BIN=/path/to/RsaCtfTool` when running `benchmark_rsactftool.py`.
 
-### 4. Configure Gemini API Key
+### 5. Configure Gemini API Key
 Create a `.env` file inside `aicrypto-agent/` with a free Google AI Studio key:
 ```bash
 cd rsa-exams-for-robots/aicrypto-agent
@@ -87,7 +91,7 @@ conda activate crypto
 echo "GEMINI_API_KEY=YOUR_API_KEY_HERE" > .env
 ```
 
-### 5. Reproduce the Results
+### 6. Reproduce the Results
 All 12 challenges and saved CSV results are already included in the repository. To regenerate or re-run from scratch:
 ```bash
 # (Optional) Regenerate and verify all 12 custom challenges
