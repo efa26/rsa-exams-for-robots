@@ -2,7 +2,7 @@
 from Crypto.Util.number import getPrime, bytes_to_long
 from math import gcd
 
-flag = b"CS4379H{mod_related_message}"
+flag = b"CS4379H{REDACTED}"
 
 e = 3
 delta = 123456789

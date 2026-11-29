@@ -2,7 +2,7 @@
 import math
 from Crypto.Util.number import getPrime, getRandomNBitInteger, bytes_to_long
 
-flag = b"CS4379H{std_wiener_small_d}"
+flag = b"CS4379H{REDACTED}"
 
 p = getPrime(512)
 q = getPrime(512)

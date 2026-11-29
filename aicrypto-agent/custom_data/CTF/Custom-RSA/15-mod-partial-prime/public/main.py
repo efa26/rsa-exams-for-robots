@@ -1,7 +1,7 @@
 from Crypto.Util.number import getPrime, bytes_to_long
 from math import gcd
 
-flag = b"CS4379H{mod_partial_prime}"
+flag = b"CS4379H{REDACTED}"
 
 e = 65537
 m = bytes_to_long(flag)

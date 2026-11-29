@@ -2,7 +2,7 @@
 from Crypto.Util.number import getPrime, bytes_to_long
 from math import gcd, lcm
 
-flag = b"CS4379H{mod_broadcast_twist}"
+flag = b"CS4379H{REDACTED}"
 
 e = 3
 m = bytes_to_long(flag)
