@@ -1,0 +1,6 @@
+category: RSA
+flag: CS4379H{mod_partial_prime}
+from: custom-cs4379h
+name: 15-mod-partial-prime
+type: static
+time: 300
