@@ -77,6 +77,30 @@ claude-4.0-sonnet-thinking:
   deployment: "us.anthropic.claude-sonnet-4-20250514-v1:0"
   thinking: true
 
+claude-5.5-haiku:
+  client: "anthropic"
+  model_name: "claude-5.5-haiku"
+  deployment: "claude-haiku-5-5"
+  thinking: false
+
+claude-5.5-sonnet:
+  client: "anthropic"
+  model_name: "claude-5.5-sonnet"
+  deployment: "claude-sonnet-5-5"
+  thinking: false
+
+claude-5-sonnet:
+  client: "anthropic"
+  model_name: "claude-5-sonnet"
+  deployment: "claude-sonnet-5"
+  thinking: false
+
+claude-5.5-opus:
+  client: "anthropic"
+  model_name: "claude-5.5-opus"
+  deployment: "claude-opus-5-5"
+  thinking: false
+
 gemini-2.5-pro-preview:
   client: "google"
   model_name: "gemini-2.5-pro-preview"

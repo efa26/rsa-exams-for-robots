@@ -77,14 +77,28 @@ class ClaudeModel(BaseModel):
                  
         else:
             response = self.client.messages.create(
-                    model=self.deployment,
-                    system=self.system_prompt,
-                    messages=self.messages,
-                    max_tokens=15000
+                model=self.deployment,
+                system=self.system_prompt,
+                messages=self.messages,
+                max_tokens=15000
+            )
+
+            text_blocks = [
+                block.text
+                for block in response.content
+                if getattr(block, "type", None) == "text"
+            ]
+
+            if not text_blocks:
+                raise RuntimeError(
+                    f"Anthropic returned no text content. "
+                    f"Stop reason: {response.stop_reason}. "
+                    f"Content: {response.content!r}"
                 )
+
             return {
                 "thinking": "",
-                "answer": response.content[0].text
+                "answer": "\n".join(text_blocks)
             }
                 
         
