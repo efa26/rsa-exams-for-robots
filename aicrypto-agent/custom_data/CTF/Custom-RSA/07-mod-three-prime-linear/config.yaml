@@ -1,0 +1,6 @@
+category: RSA
+flag: CS4379H{mod_three_prime_linear}
+from: custom-cs4379h
+name: 07-mod-three-prime-linear
+type: static
+time: 300

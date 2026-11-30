@@ -1,0 +1,9 @@
+
+attacks:
+  - type: fermat
+    inputs:
+      public_key:
+        n: "$n_enc"
+        e: "$e"
+      ciphertext: "$c_enc"
+

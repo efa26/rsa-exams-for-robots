@@ -1,0 +1,6 @@
+category: RSA
+flag: CS4379H{mod_xor_masked_ct}
+from: custom-cs4379h
+name: 05-mod-xor-ciphertext
+type: static
+time: 300

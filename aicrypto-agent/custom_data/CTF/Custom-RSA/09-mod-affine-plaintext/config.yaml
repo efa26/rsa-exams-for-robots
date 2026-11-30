@@ -1,0 +1,6 @@
+category: RSA
+flag: CS4379H{mod_affine_plaintext}
+from: custom-cs4379h
+name: 09-mod-affine-plaintext
+type: static
+time: 300

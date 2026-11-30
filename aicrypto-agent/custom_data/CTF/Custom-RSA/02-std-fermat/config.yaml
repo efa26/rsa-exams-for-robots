@@ -1,0 +1,6 @@
+category: RSA
+flag: CS4379H{std_fermat_close_primes}
+from: custom-cs4379h
+name: 02-std-fermat
+type: static
+time: 300

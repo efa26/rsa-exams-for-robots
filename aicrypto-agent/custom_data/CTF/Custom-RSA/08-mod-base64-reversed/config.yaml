@@ -1,0 +1,6 @@
+category: RSA
+flag: CS4379H{mod_reversed_b64_fermat}
+from: custom-cs4379h
+name: 08-mod-base64-reversed
+type: static
+time: 300

@@ -1,0 +1,6 @@
+category: RSA
+flag: CS4379H{mod_swapped_hex_halves}
+from: custom-cs4379h
+name: 11-mod-hex-swapped
+type: static
+time: 300

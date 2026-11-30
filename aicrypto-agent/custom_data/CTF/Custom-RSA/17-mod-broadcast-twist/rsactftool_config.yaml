@@ -1,0 +1,15 @@
+attacks:
+  - type: hastads
+    inputs:
+      public_keys:
+        - n: "$n1"
+          e: "$e"
+        - n: "$n2"
+          e: "$e"
+        - n: "$n3"
+          e: "$e"
+      ciphertexts:
+        - "$c1"
+        - "$c2"
+        - "$c3"
+

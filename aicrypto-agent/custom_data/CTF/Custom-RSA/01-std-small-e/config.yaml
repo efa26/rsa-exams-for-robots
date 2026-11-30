@@ -1,0 +1,6 @@
+category: RSA
+flag: CS4379H{std_small_e_cube_root}
+from: custom-cs4379h
+name: 01-std-small-e
+type: static
+time: 300

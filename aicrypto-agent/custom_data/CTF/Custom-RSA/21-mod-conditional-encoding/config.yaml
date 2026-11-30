@@ -1,0 +1,6 @@
+category: RSA
+flag: CS4379H{conditional_logic_matters}
+from: custom-cs4379h
+name: 21-mod-conditional-encoding
+type: static
+time: 300

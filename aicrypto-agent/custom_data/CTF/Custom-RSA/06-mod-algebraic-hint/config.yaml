@@ -1,0 +1,6 @@
+category: RSA
+flag: CS4379H{mod_sum_hint_quadratic}
+from: custom-cs4379h
+name: 06-mod-algebraic-hint
+type: static
+time: 300

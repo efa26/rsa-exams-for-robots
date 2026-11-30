@@ -1,0 +1,12 @@
+
+attacks:
+  - type: partial_p
+    inputs:
+      public_key:
+        n: "$n"
+        e: "$e"
+      ciphertext: "$c"
+      params:
+        p-high: "$p_high"
+        p-unknown-bits: "$unknown_bits"
+
