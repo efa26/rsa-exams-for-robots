@@ -16,3 +16,7 @@ challenge,category,tool,solved,time_sec,iterations,status
 15-mod-partial-prime,modified,gemini-3.5-flash-lite,False,180.11,20,timeout_180s
 16-mod-related-message,modified,gemini-3.5-flash-lite,True,18.96,9,solved
 17-mod-broadcast-twist,modified,gemini-3.5-flash-lite,False,180.11,20,timeout_180s
+18-mod-multistage,modified,gemini-3.5-flash-lite,True,10.13,7,solved
+19-mod-decoy-hints,modified,gemini-3.5-flash-lite,True,7.99,9,solved
+20-mod-parameter-validation,modified,gemini-3.5-flash-lite,True,7.31,7,solved
+21-mod-conditional-encoding,modified,gemini-3.5-flash-lite,True,10.08,8,solved

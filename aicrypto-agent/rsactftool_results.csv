@@ -16,3 +16,7 @@ challenge,category,tool,solved,time_sec,status
 15-mod-partial-prime,modified,RsaCtfTool,False,45.02,timeout_45s
 16-mod-related-message,modified,RsaCtfTool,False,13.6,decrypted_wrong_plaintext
 17-mod-broadcast-twist,modified,RsaCtfTool,True,1.4,solved
+18-mod-multistage,modified,RsaCtfTool,False,45.01,timeout_45s
+19-mod-decoy-hints,modified,RsaCtfTool,False,45.01,timeout_45s
+20-mod-parameter-validation,modified,RsaCtfTool,False,0.0,incompatible_input_format
+21-mod-conditional-encoding,modified,RsaCtfTool,False,45.01,timeout_45s
