@@ -136,6 +136,11 @@ def build_command(attack, tmpdir):
       params
     """
     attack_type = attack["type"]
+
+    # fail fast when there is no attack
+    if attack_type == "none":
+        return None
+
     inputs = attack.get("inputs", {})
 
     cmd = [
@@ -259,11 +264,9 @@ def execute_tool(cmd, flag, log_file, timeout):
 
         if flag in combined:
             return True, "solved"
-
         if "Decrypted data" in combined:
             return False, "decrypted_wrong_plaintext"
-
-        return False, f"failed_to_decrypt_exit_{proc.returncode}"
+        return False, "failed_to_decrypt"
 
     except subprocess.TimeoutExpired as e:
         combined = (
@@ -329,6 +332,10 @@ def run_challenge(chal_path, flag, vars_dict, log_path):
 
             with tempfile.TemporaryDirectory() as tmpdir:
                 cmd = build_command(resolved_attack, tmpdir)
+
+                # fail fast if atk unsupported
+                if cmd is None:
+                    return False, "unsupported_attack"
 
                 solved, status = execute_tool(
                     cmd,
