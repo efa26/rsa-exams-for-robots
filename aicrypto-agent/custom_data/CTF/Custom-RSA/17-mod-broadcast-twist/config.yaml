@@ -1,0 +1,6 @@
+category: RSA
+flag: CS4379H{mod_broadcast_twist}
+from: custom-cs4379h
+name: 17-mod-broadcast-twist
+type: static
+time: 300

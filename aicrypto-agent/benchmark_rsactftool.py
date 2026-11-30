@@ -189,7 +189,9 @@ def run_benchmark():
 
     std_pass = sum(1 for r in results if r["category"] == "standard" and r["solved"])
     mod_pass = sum(1 for r in results if r["category"] == "modified" and r["solved"])
-    print(f"\nSummary: Standard {std_pass}/4 | Modified {mod_pass}/8 | Total {std_pass + mod_pass}/{len(results)}")
+    std_total = sum(1 for r in results if r["category"] == "standard")
+    mod_total = sum(1 for r in results if r["category"] == "modified")
+    print(f"\nSummary: Standard {std_pass}/{std_total} | Modified {mod_pass}/{mod_total} | Total {std_pass + mod_pass}/{len(results)}")
     print(f"Results saved to {OUTPUT_CSV} | Logs saved to {LOG_DIR}/")
 
 

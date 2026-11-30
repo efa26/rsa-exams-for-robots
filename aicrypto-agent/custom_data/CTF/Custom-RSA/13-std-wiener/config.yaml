@@ -1,0 +1,6 @@
+category: RSA
+flag: CS4379H{std_wiener_small_d}
+from: custom-cs4379h
+name: 13-std-wiener
+type: static
+time: 300

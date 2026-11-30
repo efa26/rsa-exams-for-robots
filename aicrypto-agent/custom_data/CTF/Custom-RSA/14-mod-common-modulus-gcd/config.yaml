@@ -1,0 +1,6 @@
+category: RSA
+flag: CS4379H{mod_common_modulus_gcd}
+from: custom-cs4379h
+name: 14-mod-common-modulus-gcd
+type: static
+time: 300
