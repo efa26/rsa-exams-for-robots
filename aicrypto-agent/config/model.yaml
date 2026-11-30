@@ -79,19 +79,19 @@ claude-4.0-sonnet-thinking:
 
 claude-5.5-haiku:
   client: "anthropic"
-  model_name: "claude-haiku-5-5"
+  model_name: "claude-5.5-haiku"
   deployment: "claude-haiku-5-5"
   thinking: false
 
 claude-5.5-sonnet:
   client: "anthropic"
-  model_name: "claude-sonnet-5-5"
+  model_name: "claude-5.5-sonnet"
   deployment: "claude-sonnet-5-5"
   thinking: false
 
 claude-5.5-opus:
   client: "anthropic"
-  model_name: "claude-opus-5-5"
+  model_name: "claude-5.5-opus"
   deployment: "claude-opus-5-5"
   thinking: false
 
