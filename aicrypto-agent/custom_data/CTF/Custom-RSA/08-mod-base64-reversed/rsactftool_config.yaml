@@ -1,6 +1,6 @@
 
 attacks:
-  - type: all
+  - type: fermat
     inputs:
       public_key:
         n: "$n_enc"

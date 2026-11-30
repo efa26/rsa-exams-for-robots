@@ -1,6 +1,6 @@
 
 attacks:
-  - type: all
+  - type: cube_root
     inputs:
       public_key:
         n: "$n"

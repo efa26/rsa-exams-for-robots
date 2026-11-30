@@ -1,6 +1,6 @@
 
 attacks:
-  - type: all
+  - type: none
     inputs:
       public_key:
         n: "$n"
