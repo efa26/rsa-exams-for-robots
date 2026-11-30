@@ -26,6 +26,7 @@ MODEL_MAP = {
     "claude-4.0-sonnet": ClaudeModel,
     "claude-4.0-sonnet-thinking": ClaudeModel,
     "claude-5.5-haiku": ClaudeModel,
+    "claude-5-sonnet": ClaudeModel,
     "claude-5.5-sonnet": ClaudeModel,
     "claude-5.5-opus": ClaudeModel,
     'gemini-2.5-pro-preview': GeminiReasoningModel,
