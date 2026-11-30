@@ -1,0 +1,6 @@
+category: RSA
+flag: CS4379H{validate_before_decrypting}
+from: custom-cs4379h
+name: 19-mod-decoy-hints
+type: static
+time: 300

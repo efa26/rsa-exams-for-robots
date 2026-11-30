@@ -1,0 +1,6 @@
+category: RSA
+flag: CS4379H{check_your_rsa_parameters}
+from: custom-cs4379h
+name: 20-mod-parameter-validation
+type: static
+time: 300

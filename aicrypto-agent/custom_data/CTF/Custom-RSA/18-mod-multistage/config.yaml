@@ -1,0 +1,6 @@
+category: RSA
+flag: CS4379H{multistage_rsa_reasoning}
+from: custom-cs4379h
+name: 18-mod-multistage
+type: static
+time: 300

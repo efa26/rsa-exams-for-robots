@@ -1,0 +1,10 @@
+attacks:
+  - type: common_factors
+    inputs:
+      public_keys:
+        - n: "$n"
+          e: "$e"
+        - n: "$n2"
+          e: "$e"
+      ciphertexts:
+        - "$c"
