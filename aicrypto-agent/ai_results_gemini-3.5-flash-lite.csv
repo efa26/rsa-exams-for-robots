@@ -11,3 +11,8 @@ challenge,category,tool,solved,time_sec,iterations,status
 10-mod-shifted-phi-hint,modified,gemini-3.5-flash-lite,True,14.45,9,solved
 11-mod-hex-swapped,modified,gemini-3.5-flash-lite,True,7.19,6,solved
 12-mod-double-enc-offset,modified,gemini-3.5-flash-lite,True,14.85,9,solved
+13-std-wiener,standard,gemini-3.5-flash-lite,True,16.17,8,solved
+14-mod-common-modulus-gcd,modified,gemini-3.5-flash-lite,True,26.29,9,solved
+15-mod-partial-prime,modified,gemini-3.5-flash-lite,False,180.11,20,timeout_180s
+16-mod-related-message,modified,gemini-3.5-flash-lite,True,18.96,9,solved
+17-mod-broadcast-twist,modified,gemini-3.5-flash-lite,False,180.11,20,timeout_180s

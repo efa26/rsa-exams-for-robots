@@ -1,0 +1,9 @@
+
+attacks:
+  - type: wiener
+    inputs:
+      public_key:
+        n: "$n"
+        e: "$e"
+      ciphertext: "$c"
+

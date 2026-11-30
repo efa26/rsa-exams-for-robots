@@ -1,0 +1,9 @@
+
+attacks:
+  - type: none
+    inputs:
+      public_key:
+        n: "$n"
+        e: "$e"
+      ciphertext: "$c2"
+
