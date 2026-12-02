@@ -30,12 +30,17 @@ rsa-exams-for-robots/
 ├── README.md
 ├── AI_AUDIT.md
 └── aicrypto-agent/
-    ├── generate_custom_rsa.py               # Generates and self-verifies all 12 static RSA challenges
-    ├── benchmark_rsactftool.py              # Evaluates RsaCtfTool across all 12 challenges -> CSV + logs
+    ├── generate_custom_rsa.py               # Generates and self-verifies all static RSA challenges
+    ├── benchmark_rsactftool_configured.py   # Test RsaCtfTool (command-building file) on all challenges -> CSV + logs
+    ├── benchmark_rsactftool.py              # Test RsaCtfTool (bruteforce) on all challenges -> CSV + logs
     ├── benchmark_ai.py                      # Evaluates LLM agent with rate-limit retry/resume -> CSV + logs
     ├── compare_results.py                   # Combines CSVs, prints summary table, generates comparison_chart.png
     ├── custom_data/CTF/Custom-RSA/          # 12 static challenges in AICrypto format (public/, solution/, config.yaml)
+    ├── rsactftool_results_configured.csv    # Saved RsaCtfTool benchmark output
     ├── rsactftool_results.csv               # Saved RsaCtfTool benchmark output
+    ├── ai_results_claude-5-sonnet.csv       # Saved LLM benchmark output
+    ├── ai_results_claude-5.5-haiku.csv      # Saved LLM benchmark output
+    ├── ai_results_gemini-3.1-flash-lite.csv # Saved LLM benchmark output
     ├── ai_results_gemini-3.5-flash-lite.csv # Saved LLM benchmark output
     ├── combined_results.csv                 # Merged head-to-head table
     └── comparison_chart.png                 # Side-by-side solve rate and baseline speed chart
