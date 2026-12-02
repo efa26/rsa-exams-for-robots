@@ -1,25 +1,33 @@
 # RSA Exams for Robots (CS 4379H Cryptography)
 
-This project extends the **AICrypto** framework to compare **general-purpose LLM adaptability** (`gemini-3.5-flash-lite` via `aicrypto-agent`) against a **dedicated cryptographic solver** (`RsaCtfTool`) across standard textbook RSA weaknesses and custom modified/twisted RSA challenges.
+This project extends the **AICrypto** framework to compare **general-purpose LLM adaptability** via `aicrypto-agent` against a **dedicated cryptographic solver** (`RsaCtfTool`) across standard textbook RSA weaknesses and custom modified/twisted RSA challenges.
+
+## Results
+
+Below are the results of the experiment. Green cells indicate success, and red failure.
+
+![Experiment Results](aicrypto-agent/results/testresults.png)
+
+* **Observed LLM failures:** On `05-mod-xor-ciphertext`, `gemini-3.5-flash-lite` correctly identified the XOR mask and cube-root attack, but wrote a Python script initializing a 200-bit cube root with 53-bit float exponentiation (`int(n**(1/3))`) followed by a linear `x += 1` loop—causing a 180s timeout.
+
+---
 
 ## Key Findings
 
-Across 12 custom static RSA challenges (4 standard baseline + 8 modified twists):
+Across 21 custom static RSA challenges (5 standard baseline + 16 modified twists):
 
-| Category | RsaCtfTool Solve Rate (Avg Time) | gemini-3.5-flash-lite Solve Rate (Avg Time) |
-| --- | --- | --- |
-| Standard RSA (Baseline, n=4) | 4/4 (100.0%) — 1.96s | 4/4 (100.0%) — 12.08s |
-| Modified: Format/Encoding (n=3) | 0/3 (0.0%) — N/A | 2/3 (66.7%) — 7.13s |
-| Modified: Algebraic/Math (n=5) | 0/5 (0.0%) — N/A | 5/5 (100.0%) — 16.16s |
-| **Modified Combined (n=8)** | **0/8 (0.0%) — N/A** | **7/8 (87.5%) — 13.58s** |
-| **Overall Total (n=12)** | **4/12 (33.3%) — 1.96s** | **11/12 (91.7%) — 13.04s** |
+![Analysis](aicrypto-agent/results/solverateandruntime.png)
 
-* **Speed vs. Adaptability:** On standard RSA attacks matching built-in templates, `RsaCtfTool` is roughly 6x faster (1.96s vs. 12.08s). On modified problems, `RsaCtfTool` drops to 0/8 (timeouts, incompatible input formats, or recovering the un-reversed transformed plaintext on challenges 09 and 12), while the LLM reads `main.py`, derives custom decryption scripts, and solves 7/8.
-* **Observed LLM Failure Mode:** On `05-mod-xor-ciphertext`, `gemini-3.5-flash-lite` correctly identified the XOR mask and cube-root attack, but wrote a Python script initializing a 200-bit cube root with 53-bit float exponentiation (`int(n**(1/3))`) followed by a linear `x += 1` loop—causing a 180s timeout.
+* **Fast tools, versatile LLMs** Both bruteforce and targeted `RsaCtfTool` attempts generally finished questions faster than LLMs (via API calls) completed them, though tool bruteforce attempt speed can vary per hardware and system. However, LLMs had much greater overall success rate solving problems, *especially* modified ones. 
 
-![Comparison Chart](aicrypto-agent/comparison_chart.png)
+---
 
-Full per-challenge data is saved in [`aicrypto-agent/combined_results.csv`](aicrypto-agent/combined_results.csv).
+When viewing modified and standard problem results separately, the strength of tools becomes visible:
+
+![Success Rate By Problem Type](aicrypto-agent/results/solveratetooltype.png)
+
+* **When do tools fail?** Tools were largely successful on unmodified problems, with configured and bruteforce `RsaCtfTool` succeeding in 100% and 80% of problems, respectively. However, both struggled with 13% success rate on modified problems, either due to incompatibility (configured benchmark) or timeout searching for a solution (bruteforce benchmark).  
+
 
 ---
 
@@ -30,15 +38,21 @@ rsa-exams-for-robots/
 ├── README.md
 ├── AI_AUDIT.md
 └── aicrypto-agent/
-    ├── generate_custom_rsa.py               # Generates and self-verifies all 12 static RSA challenges
-    ├── benchmark_rsactftool.py              # Evaluates RsaCtfTool across all 12 challenges -> CSV + logs
+    ├── generate_custom_rsa.py               # Generates and self-verifies all static RSA challenges
+    ├── benchmark_rsactftool_configured.py   # Test RsaCtfTool (command-building file) on all challenges -> CSV + logs
+    ├── benchmark_rsactftool.py              # Test RsaCtfTool (bruteforce) on all challenges -> CSV + logs
     ├── benchmark_ai.py                      # Evaluates LLM agent with rate-limit retry/resume -> CSV + logs
     ├── compare_results.py                   # Combines CSVs, prints summary table, generates comparison_chart.png
-    ├── custom_data/CTF/Custom-RSA/          # 12 static challenges in AICrypto format (public/, solution/, config.yaml)
+    ├── custom_data/CTF/Custom-RSA/          # Static challenges in AICrypto format (public/, solution/, config.yaml)
+    ├── rsactftool_results_configured.csv    # Saved RsaCtfTool benchmark output
     ├── rsactftool_results.csv               # Saved RsaCtfTool benchmark output
+    ├── ai_results_claude-5-sonnet.csv       # Saved LLM benchmark output
+    ├── ai_results_claude-5.5-haiku.csv      # Saved LLM benchmark output
+    ├── ai_results_gemini-3.1-flash-lite.csv # Saved LLM benchmark output
     ├── ai_results_gemini-3.5-flash-lite.csv # Saved LLM benchmark output
     ├── combined_results.csv                 # Merged head-to-head table
-    └── comparison_chart.png                 # Side-by-side solve rate and baseline speed chart
+    ├── comparison_chart.png                 # Side-by-side solve rate and baseline speed chart
+    └── results/                             # data analysis pictures, done in Power BI
 ```
 
 ---
@@ -62,7 +76,11 @@ conda activate crypto
 sage -pip install -r sage-requirements.txt
 ```
 
-### 3. Install `RsaCtfTool` (Dedicated Tool Baseline)
+### 3. Install AICrypto dependencies:
+- Install yafu: https://github.com/bbuhrow/yafu/tree/master
+- Install flatter: https://github.com/keeganryan/flatter
+
+### 4. Install `RsaCtfTool` (Dedicated Tool Baseline)
 Install `RsaCtfTool` in a separate virtual environment (inside Linux or WSL2 Ubuntu) so its dependencies do not conflict with Conda:
 ```bash
 conda deactivate
@@ -79,23 +97,31 @@ deactivate
 ```
 Note the path printed by `which RsaCtfTool`. If `RsaCtfTool` is not on your `PATH`, pass it via `RSACTFTOOL_BIN=/path/to/RsaCtfTool` when running `benchmark_rsactftool.py`.
 
-### 4. Configure Gemini API Key
-Create a `.env` file inside `aicrypto-agent/` with a free Google AI Studio key:
+### 5. Configure API Key
+Create a `.env` file inside `aicrypto-agent/`, and add your API key(s).
+Note: Google AI Studio provides free API keys for testing. Sample adding Gemini key:
 ```bash
 cd rsa-exams-for-robots/aicrypto-agent
 conda activate crypto
 echo "GEMINI_API_KEY=YOUR_API_KEY_HERE" > .env
 ```
 
-### 5. Reproduce the Results
-All 12 challenges and saved CSV results are already included in the repository. To regenerate or re-run from scratch:
+### 5.1. Configure model
+As needed, if desired to use another model which is not yet configured:
+- Update `aicrypto-agent/config/model.yaml`
+- Update `aicrypto-agent/src/model/__init__.py`
+
+
+### 6. Reproduce the Results
+All 21 challenges and saved CSV results are already included in the repository. To regenerate or re-run from scratch:
 ```bash
-# (Optional) Regenerate and verify all 12 custom challenges
+# (Optional) Regenerate and verify 12 custom challenges
 python generate_custom_rsa.py
 
 # 1. Run the dedicated RsaCtfTool benchmark
 # (Optional: prefix with RSACTFTOOL_BIN=/your/path/to/RsaCtfTool)
 python benchmark_rsactftool.py
+python benchmark_rsactftool_configured.py
 
 # 2. Run the LLM agent benchmark (delay avoids free-tier RPM limits; add --resume to continue)
 python benchmark_ai.py --model gemini-3.5-flash-lite --max-iterations 20 --delay 35
