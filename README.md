@@ -109,7 +109,7 @@ echo "GEMINI_API_KEY=YOUR_API_KEY_HERE" > .env
 ### 5.1. Configure model
 As needed, if desired to use another model which is not yet configured:
 - Update `aicrypto-agent/config/model.yaml`
-- Update `aicrypto-agent/src/agent/__init__.py`
+- Update `aicrypto-agent/src/model/__init__.py`
 
 
 ### 6. Reproduce the Results
