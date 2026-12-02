@@ -8,6 +8,8 @@ Below are the results of the experiment. Green cells indicate success, and red f
 
 ![Experiment Results](aicrypto-agent/results/testresults.png)
 
+* **Observed LLM failures:** On `05-mod-xor-ciphertext`, `gemini-3.5-flash-lite` correctly identified the XOR mask and cube-root attack, but wrote a Python script initializing a 200-bit cube root with 53-bit float exponentiation (`int(n**(1/3))`) followed by a linear `x += 1` loop—causing a 180s timeout.
+
 ---
 
 ## Key Findings
@@ -16,8 +18,16 @@ Across 21 custom static RSA challenges (5 standard baseline + 16 modified twists
 
 ![Analysis](aicrypto-agent/results/solverateandruntime.png)
 
-* **Speed vs. Adaptability:** Both bruteforce and targeted `RsaCtfTool` attempts generally finished questions faster than LLMs (via API calls) completed them, though tool bruteforce attempt speed can vary per hardware and system. However, LLMs had much greater overall success rate solving problems, *especially* modified ones. 
-* **Observed LLM Failures:** On `05-mod-xor-ciphertext`, `gemini-3.5-flash-lite` correctly identified the XOR mask and cube-root attack, but wrote a Python script initializing a 200-bit cube root with 53-bit float exponentiation (`int(n**(1/3))`) followed by a linear `x += 1` loop—causing a 180s timeout.
+* **Fast tools, versatile LLMs** Both bruteforce and targeted `RsaCtfTool` attempts generally finished questions faster than LLMs (via API calls) completed them, though tool bruteforce attempt speed can vary per hardware and system. However, LLMs had much greater overall success rate solving problems, *especially* modified ones. 
+
+---
+
+When viewing modified and standard problem results separately, the strength of tools becomes visible:
+
+![Success Rate By Problem Type](aicrypto-agent/results/solveratetooltype.png)
+
+* **When do tools fail?** Tools were largely successful on unmodified problems, with configured and bruteforce `RsaCtfTool` succeeding in 100% and 80% of problems, respectively. However, both struggled with 13% success rate on modified problems, either due to incompatibility (configured benchmark) or timeout searching for a solution (bruteforce benchmark).  
+
 
 ---
 
