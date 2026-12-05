@@ -160,3 +160,19 @@ python compare_results.py
 ### 2. Contemporary Follow-Up Work (Cites and Builds on AICrypto)
 * **Muzsai, L., Imolai, D., & Lukács, A. (2025).** *Improving LLM Agents with Reinforcement Learning on Cryptographic CTF Challenges.* arXiv:2506.02048v2 (August 2025). https://arxiv.org/abs/2506.02048
   * **Connection:** Extends cryptographic CTF evaluation by training LLM agents with reinforcement learning and directly evaluates generalization on **AICrypto MCQ**, demonstrating that RL training on crypto CTF challenges transfers to the AICrypto benchmark.
+
+---
+
+## Instructor-Requested Output Files & Explanation of Problem Creation & Verification:
+
+For each problem directory `aicrypto-agent/custom_data/CTF/Custom-RSA/$problem/public/`, there are three files: `helper.py`, `main.py`, and `output.txt`. 
+- main.py: Contains flag variable & algorithm. After running, generates output of the problem's **public** information (e.g., n, e, c) for AI use. After output generated, flag variable is changed to say `{REDACTED}` or similar, to challenge AI to recover our private flag only using the related public variables. 
+- helper.py: Contains a copy of `main.py`'s output. 
+- output.txt: Contains a copy of `main.py`'s output.
+
+Checking correctness of AI solution is as simple as checking whether AI's recovered flag matches our original flag before redaction (and for this check, the private flag / correct answer is preserved in `aicrypto-agent/custom_data/CTF/Custom-RSA/$problem/config.yaml`, which the AI never sees.).
+
+Additionally, each problem is shown to be solvable using only the public information in `aicrypto-agent/custom_data/CTF/Custom-RSA/$problem/solution/solve.py`. The AI never sees this file either, and it exists only to show that a solution exists for all problems, ruling out the possibility of "bad or unsolvable questions" in the AI test.
+
+I hope this explanation clears up any concerns from the presentation! For convenience, below are attached `output.txt` for each problem, representing "public information" available to each AI (mirroring `helper.py` in each problem's public directory).
+
